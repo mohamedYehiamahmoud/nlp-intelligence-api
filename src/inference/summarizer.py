@@ -23,6 +23,7 @@ def summarize_text(text: str, max_length: int = 60) -> dict:
         max_length=max_length,
         min_length=25,
         do_sample=False,
+        truncation=True,  # t5-small accepts a limited number of tokens
     )
 
     return {

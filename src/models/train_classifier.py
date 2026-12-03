@@ -14,6 +14,11 @@ MODEL_DIR = Path("models")
 MODEL_DIR.mkdir(exist_ok=True)
 
 
+def _has_keyword(text: str, keywords: list[str]) -> bool:
+    """Match whole words only, so "ai" does not match "said"."""
+    return any(re.search(rf"\b{re.escape(k)}\b", text) for k in keywords)
+
+
 def weak_label(text: str) -> str:
     """
     Weak, rule-based topic labeling.
@@ -34,11 +39,11 @@ def weak_label(text: str) -> str:
         "goal", "sports", "football", "nba", "fifa"
     ]
 
-    if any(k in text for k in tech_keywords):
+    if _has_keyword(text, tech_keywords):
         return "technology"
-    if any(k in text for k in business_keywords):
+    if _has_keyword(text, business_keywords):
         return "business"
-    if any(k in text for k in sports_keywords):
+    if _has_keyword(text, sports_keywords):
         return "sports"
 
     return "general"

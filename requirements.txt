@@ -1,9 +1,11 @@
 fastapi
 uvicorn
 pydantic
-scikit-learn
+# Must match the version that saved models/*.joblib
+scikit-learn==1.8.0
 joblib
-transformers
+# 5.x removed the "summarization" pipeline task
+transformers>=4.44,<5
 torch
 sentencepiece
 python-dotenv
